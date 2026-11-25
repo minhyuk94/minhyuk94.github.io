@@ -401,6 +401,33 @@
   "projects": [
     {
       "name": {
+        "ko": "일본 생활 계산기",
+        "ja": "日本生活計算機(韓国語)",
+        "en": "Japan Life Calculator (Korean)"
+      },
+      "icon": "🧮",
+      "period": "2026-11",
+      "image": "",
+      "link": "https://minhyuk94.github.io/japan-calc/",
+      "summary": {
+        "ko": "일본에 사는 한국 사람을 위한 한국어 생활 계산기 사이트. 회사원 실수령액(手取り), 후루사토 납세 한도, 엔→원 송금 비교를 그해 공식 요율과 세제 개정 기준으로 계산",
+        "ja": "日本に住む韓国人向けの韓国語の生活計算サイト。会社員の手取り、ふるさと納税の上限、円→ウォン送金の比較を、その年の公式料率と税制改正に基づいて計算",
+        "en": "A Korean-language calculator site for Koreans living in Japan, computing an employee's take-home pay, the furusato nozei donation limit and yen-to-won remittance comparisons based on the current year's official rates and tax reforms"
+      },
+      "why": {
+        "ko": "일본에서 생활하며 자주 궁금해지는 실수령액·후루사토 납세·송금 같은 숫자를 한국어로, 그해 공식 요율 기준으로 바로 계산할 수 있는 곳을 만들고 싶었습니다.",
+        "ja": "日本で暮らす中でよく気になる手取り・ふるさと納税・送金といった数字を、韓国語で、その年の公式料率に基づいてすぐ計算できる場所を作りたいと考えました。",
+        "en": "I wanted a place where the numbers people often wonder about while living in Japan, such as take-home pay, furusato nozei and remittances, can be calculated right away in Korean using that year's official rates."
+      },
+      "features": {
+        "ko": "실수령액: 월급·연봉·상여·통근수당·가족을 넣으면 47개 도도부현 건강보험료율, 개호보험, 자녀·양육 지원금, 후생연금, 고용보험, 소득세(2026년 기초공제·급여소득공제 인상), 주민세를 빼고 1년·매달 받는 돈과 계산 근거를 보여 줌\n후루사토 납세: 같은 입력으로 자기 부담 2,000엔으로 끝나는 기부 한도와 기부액별 돌려받는 세금, 원스톱 특례 안내\n엔→원 송금: 공개 기준환율로 환산하고, 은행·송금 서비스의 적용 환율과 수수료를 넣으면 실제로 받는 원화를 많은 순으로 비교\n검색에 걸리도록 페이지마다 빌드 때 미리 그리고(사전 렌더링), 입력은 브라우저에만 저장. 공식 예시 값으로 계산 규칙을 자동 시험",
+        "ja": "手取り:月給・年収・賞与・通勤手当・家族を入れると、47都道府県の健康保険料率、介護保険、子ども・子育て支援金、厚生年金、雇用保険、所得税(2026年の基礎控除・給与所得控除の引き上げ)、住民税を差し引いた年間・毎月の手取りと計算根拠を表示\nふるさと納税:同じ入力から自己負担2,000円で収まる寄附上限と、寄附額ごとの税の軽減額、ワンストップ特例の案内\n円→ウォン送金:公開の基準レートで換算し、銀行・送金サービスの適用レートと手数料を入れると実際に受け取るウォンを多い順に比較\n検索に載るようページごとにビルド時に事前レンダリングし、入力はブラウザにのみ保存。公式の例示値で計算ルールを自動テスト",
+        "en": "Take-home pay: from monthly or annual salary, bonuses, commuting allowance and family, deducts health insurance at each of the 47 prefectures' rates, long-term care insurance, the child and child-rearing support levy, employee pension, employment insurance, income tax (with the 2026 increases to the basic and employment income deductions) and resident tax, showing annual and monthly take-home pay with the basis for each figure\nFurusato nozei: from the same inputs, the donation limit that keeps the out-of-pocket cost at 2,000 yen, the tax reduction for a given donation, and guidance on the one-stop exception\nYen to won: converts at a public reference rate and, given each bank's or remittance service's applied rate and fees, ranks how many won actually arrive\nEach page is pre-rendered at build time so search engines can read it, inputs are stored only in the browser, and the calculation rules are tested automatically against official example values"
+      },
+      "tags": "TypeScript, React, SSR (pre-rendering), GitHub Pages, Playwright, GitHub Actions"
+    },
+    {
+      "name": {
         "ko": "단타",
         "ja": "Danta(短期売買ボット)",
         "en": "Danta (Crypto Scalping Bot)"

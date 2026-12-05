@@ -148,25 +148,37 @@
           "groups": [
             {
               "title": {
-                "ko": "배치 성능 개선",
-                "ja": "バッチ性能改善",
-                "en": "Batch performance"
+                "ko": "운영 장애 해결: 배치 OOM 제거",
+                "ja": "本番障害の解消:バッチの OOM を根絶",
+                "en": "Production fix: eliminated batch OOM failures"
               },
               "items": {
-                "ko": "메모리 부족(OOM)이 발생하던 배치를 분석해 SQL 데이터 읽기 방식을 효율화\nOOM 발생을 없애고 배치 처리 시간도 단축",
-                "ja": "メモリ不足(OOM)が発生していたバッチを分析し、SQL によるデータ読み込みを効率化\nOOM を解消し、バッチ処理時間も短縮",
-                "en": "Analyzed a batch job that was running out of memory (OOM) and made its SQL data reads more efficient\nEliminated the OOM failures and shortened batch run time"
+                "ko": "운영 중 메모리 부족(OOM)으로 멈추던 결제 배치의 원인을 SQL 데이터 읽기 방식에서 찾아냄\n데이터를 한꺼번에 읽던 처리를 효율화해 OOM을 없애고, 배치 처리 시간도 단축\n이후에도 운영 중 메모리·성능 문제의 조사와 대응을 맡음",
+                "ja": "本番でメモリ不足(OOM)により停止していた決済バッチの原因を、SQL によるデータ読み込み方法に特定\n読み込み処理を効率化して OOM を解消し、バッチ処理時間も短縮\n以降も本番環境のメモリ・性能問題の調査と対応を担当",
+                "en": "Traced a payment batch that kept crashing in production with out-of-memory (OOM) errors to the way it read data via SQL\nReworked the data reads to eliminate the OOM failures, and cut the batch run time as well\nContinued to own investigation and fixes for memory and performance issues in production"
               }
             },
             {
               "title": {
-                "ko": "보안 대응",
-                "ja": "セキュリティ対応",
-                "en": "Security"
+                "ko": "결제 수단 개발 (Java·PHP 두 스택)",
+                "ja": "決済手段の開発(Java・PHP の 2 スタック)",
+                "en": "Payment-method development across two stacks"
               },
               "items": {
-                "ko": "CSRF 대책 추가 등 결제 서비스의 각종 보안 대응",
-                "ja": "CSRF 対策の追加など、決済サービスの各種セキュリティ対応",
+                "ko": "GMO 페이먼트 게이트웨이 결제 시스템에서 결제 수단 관련 추가 처리를 설계·개발·유지보수\nSpring Boot(Java 11)와 Symfony(PHP 8.3) 두 스택을 오가며 개발",
+                "ja": "GMO ペイメントゲートウェイの決済システムで、決済手段に関する追加処理の設計・開発・保守を担当\nSpring Boot(Java 11)と Symfony(PHP 8.3)の 2 つのスタックを横断して開発",
+                "en": "Designed, built and maintained additional payment-method processing in the GMO Payment Gateway platform\nWorked across two stacks: Spring Boot (Java 11) and Symfony (PHP 8.3)"
+              }
+            },
+            {
+              "title": {
+                "ko": "결제 서비스 보안",
+                "ja": "決済サービスのセキュリティ",
+                "en": "Payment security"
+              },
+              "items": {
+                "ko": "CSRF 대책 추가를 비롯해 결제 서비스의 보안 대응을 담당",
+                "ja": "CSRF 対策の追加をはじめ、決済サービスのセキュリティ対応を担当",
                 "en": "Added CSRF protection and handled other security fixes for the payment service"
               }
             },
@@ -180,18 +192,6 @@
                 "ko": "기존 화면을 더 컴팩트하고 보기 쉽게 리뉴얼",
                 "ja": "既存画面をよりコンパクトで見やすくリニューアル",
                 "en": "Redesigned existing screens to be more compact and easier to read"
-              }
-            },
-            {
-              "title": {
-                "ko": "결제 수단 개발·유지보수",
-                "ja": "決済手段の開発・保守",
-                "en": "Payment method development"
-              },
-              "items": {
-                "ko": "결제 수단 관련 추가 처리 개발 및 유지보수 (Spring Boot·Java 11, Symfony·PHP 8.3)\n운영 중 발생하는 메모리·성능 문제 조사 및 대응",
-                "ja": "決済手段に関する追加処理の開発・保守(Spring Boot・Java 11、Symfony・PHP 8.3)\n運用中に発生するメモリ・性能問題の調査と対応",
-                "en": "Developed and maintained additional payment-method processing (Spring Boot / Java 11, Symfony / PHP 8.3)\nInvestigated and resolved memory and performance issues in production"
               }
             }
           ]
@@ -219,62 +219,62 @@
           "groups": [
             {
               "title": {
-                "ko": "배치 시스템 운용",
-                "ja": "バッチシステム運用",
-                "en": "Batch systems"
+                "ko": "장애를 바로 알 수 있는 모니터링 구축",
+                "ja": "障害をすぐ検知できる監視体制の構築",
+                "en": "Monitoring that surfaces failures immediately"
               },
               "items": {
-                "ko": "Laravel Command 기반 배치 개발 및 유지보수\ncrontab 배치 스케줄 작성과 스케줄표 관리",
-                "ja": "Laravel Command によるバッチ開発・メンテナンス\ncrontab のバッチスケジュール作成とスケジュール表の管理",
-                "en": "Developed and maintained batch jobs with Laravel Command\nWrote crontab schedules and maintained the batch schedule table"
+                "ko": "Jenkins와 Slack을 연동해 에러 로그가 자동으로 통지·관리되는 구조를 만듦\nGrafana로 서버 부하를 감시하고, 에러 확인·대응 매뉴얼을 작성해 누구나 같은 절차로 대응할 수 있게 함",
+                "ja": "Jenkins と Slack を連携し、エラーログが自動で通知・管理される仕組みを構築\nGrafana でサーバー負荷を監視し、エラー確認・対応マニュアルを整備して誰でも同じ手順で対応できるように",
+                "en": "Integrated Jenkins with Slack so error logs are reported and tracked automatically\nMonitored server load with Grafana and wrote error-handling manuals so anyone could respond with the same procedure"
               }
             },
             {
               "title": {
-                "ko": "모니터링",
-                "ja": "モニタリング",
-                "en": "Monitoring"
+                "ko": "수작업 오퍼레이션 자동화",
+                "ja": "手作業オペレーションの自動化",
+                "en": "Automating manual operations"
               },
               "items": {
-                "ko": "Jenkins와 Slack을 연동해 에러 로그를 자동 통지·관리\nGrafana로 서버 부하 감시\n에러 확인·대응 매뉴얼 작성",
-                "ja": "Jenkins と Slack を連携し、エラーログを自動通知・管理\nGrafana によるサーバー負荷監視\nエラー確認・対応マニュアルの作成",
-                "en": "Automated error-log notifications by integrating Jenkins with Slack\nMonitored server load with Grafana\nWrote error checking and handling manuals"
+                "ko": "오퍼레이션용 SQL·SOQL 매뉴얼을 작성·실시하고, 매뉴얼 간소화와 자동화로 반복 작업을 줄임\nSelenium·Swagger API로 대량 테스트 데이터 작성을 자동화해 테스트 준비를 효율화",
+                "ja": "オペレーション用 SQL・SOQL マニュアルを作成・実施し、簡素化と自動化で繰り返し作業を削減\nSelenium・Swagger API で大量テストデータの作成を自動化し、テスト準備を効率化",
+                "en": "Wrote and ran SQL/SOQL operation manuals, then simplified and automated them to cut repetitive work\nAutomated bulk test-data creation with Selenium and Swagger API to speed up test preparation"
               }
             },
             {
               "title": {
-                "ko": "오퍼레이션 개선·자동화",
-                "ja": "オペレーション改善・自動化",
-                "en": "Operations & automation"
+                "ko": "전기·가스 서비스의 배치 운용",
+                "ja": "電気・ガスサービスのバッチ運用",
+                "en": "Running the batch systems"
               },
               "items": {
-                "ko": "오퍼레이션용 SQL·SOQL 매뉴얼 작성 및 실시\n매뉴얼 간소화와 자동화로 오퍼레이션 개선\nSelenium·Swagger API로 대량 테스트 데이터 작성 효율화",
-                "ja": "オペレーション用 SQL・SOQL マニュアルの作成と実施\nマニュアルの簡素化・自動化によるオペレーション改善\nSelenium・Swagger API による大量テストデータ作成の効率化",
-                "en": "Wrote and ran SQL/SOQL operation manuals\nImproved operations by simplifying and automating manuals\nStreamlined bulk test-data creation with Selenium and Swagger API"
+                "ko": "Laravel Command 기반 배치를 개발·유지보수하고, crontab 스케줄과 스케줄표를 관리",
+                "ja": "Laravel Command によるバッチを開発・保守し、crontab のスケジュールとスケジュール表を管理",
+                "en": "Developed and maintained Laravel Command batch jobs and managed the crontab schedules and schedule table"
               }
             },
             {
               "title": {
-                "ko": "개발",
-                "ja": "開発",
-                "en": "Development"
+                "ko": "외부 CRM 연계 개발",
+                "ja": "外部 CRM 連携開発",
+                "en": "External CRM integration"
               },
               "items": {
-                "ko": "설계(기본·상세) → 테스트(단위·기능·결합·성능) → 릴리스 공정에 따른 개발\n외부 CRM(Salesforce) 연계 개발 및 API 통신 테스트\n로컬 개발 환경 구축과 매뉴얼 정비",
-                "ja": "設計(基本・詳細)→ テスト(単体・機能・結合・性能)→ リリースの工程に沿った開発\n外部 CRM(Salesforce)連携開発と API 通信テスト\nローカル開発環境の構築とマニュアル整備",
-                "en": "Development through design (basic, detailed) → testing (unit, functional, integration, performance) → release\nIntegration with an external CRM (Salesforce) and API communication testing\nLocal development environment setup and manuals"
+                "ko": "Salesforce(외부 CRM) 연계 개발과 API 통신 테스트\n설계(기본·상세) → 테스트(단위·기능·결합·성능) → 릴리스의 전 공정을 담당\n로컬 개발 환경을 구축하고 매뉴얼을 정비",
+                "ja": "Salesforce(外部 CRM)との連携開発と API 通信テスト\n設計(基本・詳細)→ テスト(単体・機能・結合・性能)→ リリースまでの全工程を担当\nローカル開発環境を構築し、マニュアルを整備",
+                "en": "Built the integration with Salesforce (external CRM) and tested its API communication\nCovered the full cycle: design (basic, detailed) → testing (unit, functional, integration, performance) → release\nSet up the local development environment and its manuals"
               }
             },
             {
               "title": {
-                "ko": "대기업 업무 방식",
-                "ja": "大企業での業務の進め方",
-                "en": "Ways of working"
+                "ko": "대규모 조직에서의 협업",
+                "ja": "大規模組織での協業",
+                "en": "Working in a large organization"
               },
               "items": {
-                "ko": "설계 → 리뷰 → 테스트 → 릴리스로 이어지는 단계별 업무 플로우를 문서 기반으로 진행\n정해진 보고 체계에 따라 진척·이슈·장애를 공유하고 에스컬레이션\n여러 팀이 함께 움직이는 운영 체계 속에서 역할 분담과 일정 조율",
-                "ja": "設計 → レビュー → テスト → リリースの工程に沿った業務フローを、ドキュメントベースで推進\n定められた報告体制に沿って進捗・課題・障害を共有し、エスカレーション\n複数チームが連携する運用体制の中での役割分担とスケジュール調整",
-                "en": "Followed a staged, document-driven workflow from design through review, testing and release\nShared progress, issues and incidents and escalated them through defined reporting lines\nCoordinated roles and schedules within an operating model spanning several teams"
+                "ko": "설계 → 리뷰 → 테스트 → 릴리스의 단계별 플로우를 문서 기반으로 진행\n정해진 보고 체계로 진척·이슈·장애를 공유하고 에스컬레이션\n여러 팀이 함께 움직이는 운영 체계 속에서 역할 분담과 일정을 조율",
+                "ja": "設計 → レビュー → テスト → リリースの工程に沿った業務フローをドキュメントベースで推進\n定められた報告体制で進捗・課題・障害を共有し、エスカレーション\n複数チームが連携する運用体制の中で役割分担とスケジュールを調整",
+                "en": "Followed a staged, document-driven flow from design through review, testing and release\nShared progress, issues and incidents and escalated them through defined reporting lines\nCoordinated roles and schedules in an operating model spanning several teams"
               }
             }
           ]
@@ -302,38 +302,38 @@
           "groups": [
             {
               "title": {
-                "ko": "IoT 모듈 개발 및 세팅",
-                "ja": "IoT モジュールの開発・設定",
-                "en": "IoT module development & setup"
+                "ko": "IoT 단말부터 클라우드까지 전 구간 구축",
+                "ja": "IoT 端末からクラウドまで全区間を構築",
+                "en": "End to end: from IoT devices to the cloud"
               },
               "items": {
-                "ko": "OS 이미지 작성 (통신 환경 및 보안 설정)\nIoT 모듈·서버·인증 카메라 간 통신 환경 구축\n에러 실시간 모니터링 환경 구축 (AWS MQTT & CloudWatch)",
-                "ja": "OS イメージの作成(通信環境・セキュリティ設定)\nIoT モジュール・サーバー・認証カメラ間の通信環境構築\nエラーのリアルタイム監視環境の構築(AWS MQTT & CloudWatch)",
-                "en": "Built OS images (network and security settings)\nCommunication between IoT modules, servers and authentication cameras\nReal-time error monitoring (AWS MQTT & CloudWatch)"
+                "ko": "얼굴 인증 카메라·IoT 모듈·서버를 잇는 통신 환경을 구축\nIoT 모듈의 OS 이미지(통신·보안 설정)를 만들어 단말 세팅을 표준화\nAWS MQTT·CloudWatch로 단말 에러를 실시간으로 감시하는 환경을 구축",
+                "ja": "顔認証カメラ・IoT モジュール・サーバーをつなぐ通信環境を構築\nIoT モジュールの OS イメージ(通信・セキュリティ設定)を作成し、端末セットアップを標準化\nAWS MQTT・CloudWatch で端末のエラーをリアルタイムに監視する環境を構築",
+                "en": "Built the communication between face-recognition cameras, IoT modules and servers\nCreated OS images for the IoT modules (network and security settings) to standardize device setup\nSet up real-time error monitoring for the devices with AWS MQTT and CloudWatch"
               }
             },
             {
               "title": {
-                "ko": "인프라·CI/CD 구축",
-                "ja": "インフラ・CI/CD 構築",
-                "en": "Infrastructure & CI/CD"
+                "ko": "안정적으로 배포·운영할 수 있는 인프라",
+                "ja": "安定してデプロイ・運用できるインフラ",
+                "en": "Infrastructure for stable releases and operations"
               },
               "items": {
-                "ko": "개발 환경 분리 구축 (develop, staging)\nGitHub Actions로 CI/CD 환경 구축\n서버 안정성을 위한 오토스케일링·로드밸런서 구축\nSelenium 테스트 케이스 작성 및 실시\nSSL 인증서 관리 및 갱신",
-                "ja": "開発環境の分離構築(develop、staging)\nGitHub Actions による CI/CD 環境の構築\nサーバー安定性のためのオートスケーリング・ロードバランサー構築\nSelenium によるテストケースの作成と実施\nSSL 証明書の管理・更新",
-                "en": "Separate environments (develop, staging)\nCI/CD with GitHub Actions\nAuto scaling and load balancing for server stability\nWrote and ran Selenium test cases\nManaged and renewed SSL certificates"
+                "ko": "develop·staging 환경을 분리하고 GitHub Actions로 CI/CD를 구축\n오토스케일링·로드밸런서로 서버 안정성을 확보\nSelenium 테스트 케이스 작성·실시, SSL 인증서 관리·갱신",
+                "ja": "develop・staging 環境を分離し、GitHub Actions で CI/CD を構築\nオートスケーリング・ロードバランサーでサーバーの安定性を確保\nSelenium によるテストケースの作成・実施、SSL 証明書の管理・更新",
+                "en": "Separated develop and staging environments and built CI/CD with GitHub Actions\nSecured server stability with auto scaling and load balancing\nWrote and ran Selenium test cases; managed and renewed SSL certificates"
               }
             },
             {
               "title": {
-                "ko": "사용자 요청 대응",
-                "ja": "ユーザー要望への対応",
-                "en": "User requests"
+                "ko": "고객 요구를 기능으로",
+                "ja": "顧客要望を機能に",
+                "en": "Turning customer requests into features"
               },
               "items": {
-                "ko": "API 별도 제공 (Swagger API 작성 및 제공)\n대량 이미지 등록 처리 및 사용자 로직 개선\n캐시 문제 개선 (Laravel Mix 도입)\n카메라 센서 감지 시 동작 전후 영상 로그 저장 개발",
-                "ja": "API の個別提供(Swagger API の作成・提供)\n大量画像登録処理とユーザーロジックの改善\nキャッシュ問題の改善(Laravel Mix 導入)\nカメラセンサー検知時に動作前後の映像ログを保存する機能の開発",
-                "en": "Provided a separate API (Swagger documentation)\nBulk image registration and improved user logic\nFixed cache issues by introducing Laravel Mix\nSaved video logs before and after camera-sensor detection"
+                "ko": "외부 연동용 API를 별도로 제공(Swagger로 문서화)\n대량 이미지 등록 처리와 사용자 로직을 개선\n카메라 센서가 감지했을 때 동작 전후 영상 로그를 저장하는 기능을 개발\nLaravel Mix 도입으로 캐시 문제를 해결",
+                "ja": "外部連携用の API を個別に提供(Swagger でドキュメント化)\n大量画像登録処理とユーザーロジックを改善\nカメラセンサー検知時に動作前後の映像ログを保存する機能を開発\nLaravel Mix の導入でキャッシュ問題を解消",
+                "en": "Provided a separate API for external integration, documented with Swagger\nImproved bulk image registration and user logic\nBuilt a feature that saves video logs from before and after a camera-sensor detection\nFixed cache issues by introducing Laravel Mix"
               }
             }
           ]
@@ -348,14 +348,14 @@
           "groups": [
             {
               "title": {
-                "ko": "서비스 개발 및 구축",
-                "ja": "サービスの開発・構築",
-                "en": "Service development"
+                "ko": "설계부터 운영까지 담당",
+                "ja": "設計から運用まで担当",
+                "en": "Owned it from design to operation"
               },
               "items": {
-                "ko": "기본 설계와 개발 전체 담당 (Laravel, Azure)\n사용자 대응 및 유지보수",
-                "ja": "基本設計と開発全般を担当(Laravel、Azure)\nユーザー対応・メンテナンス",
-                "en": "Owned basic design and all development (Laravel, Azure)\nUser support and maintenance"
+                "ko": "기본 설계와 개발 전체를 담당 (Laravel, Azure)\n사용자 대응과 유지보수까지 맡음",
+                "ja": "基本設計と開発全般を担当(Laravel、Azure)\nユーザー対応・保守まで担当",
+                "en": "Owned the basic design and all development (Laravel, Azure)\nAlso handled user support and maintenance"
               }
             }
           ]
@@ -399,33 +399,6 @@
     }
   ],
   "projects": [
-    {
-      "name": {
-        "ko": "일본 생활 계산기",
-        "ja": "日本生活計算機(韓国語)",
-        "en": "Japan Life Calculator (Korean)"
-      },
-      "icon": "🧮",
-      "period": "2026-11",
-      "image": "",
-      "link": "https://minhyuk94.github.io/japan-calc/",
-      "summary": {
-        "ko": "일본에 사는 한국 사람을 위한 한국어 생활 계산기 사이트. 회사원 실수령액(手取り), 후루사토 납세 한도, 엔→원 송금 비교를 그해 공식 요율과 세제 개정 기준으로 계산",
-        "ja": "日本に住む韓国人向けの韓国語の生活計算サイト。会社員の手取り、ふるさと納税の上限、円→ウォン送金の比較を、その年の公式料率と税制改正に基づいて計算",
-        "en": "A Korean-language calculator site for Koreans living in Japan, computing an employee's take-home pay, the furusato nozei donation limit and yen-to-won remittance comparisons based on the current year's official rates and tax reforms"
-      },
-      "why": {
-        "ko": "일본에서 생활하며 자주 궁금해지는 실수령액·후루사토 납세·송금 같은 숫자를 한국어로, 그해 공식 요율 기준으로 바로 계산할 수 있는 곳을 만들고 싶었습니다.",
-        "ja": "日本で暮らす中でよく気になる手取り・ふるさと納税・送金といった数字を、韓国語で、その年の公式料率に基づいてすぐ計算できる場所を作りたいと考えました。",
-        "en": "I wanted a place where the numbers people often wonder about while living in Japan, such as take-home pay, furusato nozei and remittances, can be calculated right away in Korean using that year's official rates."
-      },
-      "features": {
-        "ko": "실수령액: 월급·연봉·상여·통근수당·가족을 넣으면 47개 도도부현 건강보험료율, 개호보험, 자녀·양육 지원금, 후생연금, 고용보험, 소득세(2026년 기초공제·급여소득공제 인상), 주민세를 빼고 1년·매달 받는 돈과 계산 근거를 보여 줌\n후루사토 납세: 같은 입력으로 자기 부담 2,000엔으로 끝나는 기부 한도와 기부액별 돌려받는 세금, 원스톱 특례 안내\n엔→원 송금: 공개 기준환율로 환산하고, 은행·송금 서비스의 적용 환율과 수수료를 넣으면 실제로 받는 원화를 많은 순으로 비교\n검색에 걸리도록 페이지마다 빌드 때 미리 그리고(사전 렌더링), 입력은 브라우저에만 저장. 공식 예시 값으로 계산 규칙을 자동 시험",
-        "ja": "手取り:月給・年収・賞与・通勤手当・家族を入れると、47都道府県の健康保険料率、介護保険、子ども・子育て支援金、厚生年金、雇用保険、所得税(2026年の基礎控除・給与所得控除の引き上げ)、住民税を差し引いた年間・毎月の手取りと計算根拠を表示\nふるさと納税:同じ入力から自己負担2,000円で収まる寄附上限と、寄附額ごとの税の軽減額、ワンストップ特例の案内\n円→ウォン送金:公開の基準レートで換算し、銀行・送金サービスの適用レートと手数料を入れると実際に受け取るウォンを多い順に比較\n検索に載るようページごとにビルド時に事前レンダリングし、入力はブラウザにのみ保存。公式の例示値で計算ルールを自動テスト",
-        "en": "Take-home pay: from monthly or annual salary, bonuses, commuting allowance and family, deducts health insurance at each of the 47 prefectures' rates, long-term care insurance, the child and child-rearing support levy, employee pension, employment insurance, income tax (with the 2026 increases to the basic and employment income deductions) and resident tax, showing annual and monthly take-home pay with the basis for each figure\nFurusato nozei: from the same inputs, the donation limit that keeps the out-of-pocket cost at 2,000 yen, the tax reduction for a given donation, and guidance on the one-stop exception\nYen to won: converts at a public reference rate and, given each bank's or remittance service's applied rate and fees, ranks how many won actually arrive\nEach page is pre-rendered at build time so search engines can read it, inputs are stored only in the browser, and the calculation rules are tested automatically against official example values"
-      },
-      "tags": "TypeScript, React, SSR (pre-rendering), GitHub Pages, Playwright, GitHub Actions"
-    },
     {
       "name": {
         "ko": "단타",
@@ -535,29 +508,6 @@
       "tags": "React, TypeScript, Web Speech API, PaddleOCR + ONNX Runtime Web (OCR), QR Code, SVG, data.go.kr Open API, Supabase (PostgreSQL, RLS), GitHub Actions, GitHub Pages"
     },
     {
-      "name": "Classic World",
-      "icon": "🎼",
-      "period": "2026-11",
-      "image": "",
-      "link": "https://minhyuk94.github.io/classic-world/",
-      "summary": {
-        "ko": "저작권이 끝난 악보를 브라우저가 피아노로 연주하는 연습실과 멜로디 검색을 갖춘 클래식·뉴에이지 곡 사전",
-        "ja": "著作権の切れた楽譜をブラウザがピアノで演奏する練習室と、メロディ検索を備えたクラシック・ニューエイジの曲事典",
-        "en": "A classical and new age music guide with a practice room where the browser plays public-domain scores on piano, plus melody search"
-      },
-      "why": {
-        "ko": "클래식과 뉴에이지 곡을 한곳에 모아, 시대·작곡가·분위기로 찾아보고 바로 들을 수 있는 사이트를 만들고 싶었습니다. 녹음 저작권을 지키면서도 들을 수 있는 곡을 최대한 늘리도록, 공개 데이터와 자유 라이선스 음원만 쓰는 구조로 만들었습니다.",
-        "ja": "クラシックとニューエイジの曲を一か所に集め、時代・作曲家・気分から探してすぐ聴けるサイトをつくりたいと考えました。録音の著作権を守りつつ聴ける曲をできるだけ増やせるよう、公開データと自由ライセンスの音源だけを使う構成にしました。",
-        "en": "I wanted one place to explore classical and new age music by era, composer and mood, and listen right away. To respect recording copyrights while making as much music playable as possible, it uses only open data and freely licensed recordings."
-      },
-      "features": {
-        "ko": "저작권이 끝난 건반 곡 악보(Mutopia Project, 약 830곡)의 MIDI를 브라우저가 직접 피아노로 연주 — 떨어지는 음표·건반 화면, 속도·한 손만 듣기·구간 반복 (MIDI 읽기·재생 예약을 직접 구현)\n멜로디로 찾기: 화면 건반·PC 키보드로 친 음의 간격을 비교해 어느 조로 쳐도 곡을 찾고 그 부분부터 재생\nGitHub Actions가 매일 위키데이터(CC0)에서 작곡가·곡 정보를 모으고 악보·피아노 음원(CC BY)을 받아 정적 사이트로 배포 (서버 없음)\n자유 라이선스 음원과 유튜브를 한 재생 목록으로 이어 듣는 플레이어, 한국어·일본어·영어 화면",
-        "ja": "著作権の切れた鍵盤曲の楽譜(Mutopia Project、約830曲)の MIDI をブラウザがピアノで直接演奏 — 落ちてくる音符と鍵盤の表示、速さ・片手だけ・区間くり返し(MIDI の読み込みと再生スケジューリングを自作)\nメロディ検索:画面の鍵盤や PC キーボードで弾いた音の音程を比べ、どの調で弾いても曲を見つけてその箇所から再生\nGitHub Actions が毎日ウィキデータ(CC0)から作曲家・曲の情報を集め、楽譜とピアノ音源(CC BY)を取得して静的サイトとしてデプロイ(サーバーなし)\n自由ライセンスの音源と YouTube を一つの再生リストで続けて聴けるプレーヤー、日本語・韓国語・英語の画面",
-        "en": "The browser plays MIDI from about 830 public-domain keyboard scores (Mutopia Project) on piano, with falling notes and a keyboard view, speed control, one-hand listening and passage looping (MIDI parsing and audio scheduling written from scratch)\nMelody search: compares the intervals of notes played on an on-screen or computer keyboard, so a piece can be found in any key and played from that point\nGitHub Actions collects composer and work data from Wikidata (CC0) every day, fetches scores and piano samples (CC BY) and deploys a static site (no server)\nA player that queues freely licensed recordings and YouTube together, with Korean, Japanese and English screens"
-      },
-      "tags": "React, TypeScript, Web Audio API, Canvas, MIDI, Wikidata SPARQL, GitHub Actions, GitHub Pages"
-    },
-    {
       "name": "WebCompiler",
       "icon": "🧪",
       "period": "2026-11",
@@ -602,29 +552,6 @@
         "en": "Collects NVD, GitHub Advisory, CISA KEV and security news on a schedule and merges entries for the same CVE\nFlags vulnerabilities that are actively exploited in the wild\nDashboards by technology (PHP, Java, Spring…) and by vendor, with a 30-day trend\nUI in Korean, Japanese and English"
       },
       "tags": "React, TypeScript, Spring Boot, Java 21, PostgreSQL, Docker"
-    },
-    {
-      "name": "AutoMemo",
-      "icon": "✎",
-      "period": "2026-11",
-      "image": "",
-      "link": "https://minhyuk94.github.io/automemo/",
-      "summary": {
-        "ko": "AI가 메모를 정리해 날짜별로 쌓아 주는 메모 앱",
-        "ja": "AI がメモを整理して日付ごとに残すメモアプリ",
-        "en": "Memo app where AI tidies notes and files them by date"
-      },
-      "why": {
-        "ko": "회사에서 급하게 적은 메모는 나중에 언제 무슨 내용이었는지 알기 어려워, 적기만 하면 AI가 정리하고 날짜별로 남겨 주도록 만들었습니다.",
-        "ja": "仕事中に急いで書いたメモは、後からいつ何の内容だったか分かりにくいため、書くだけで AI が整理して日付ごとに残してくれるようにしました。",
-        "en": "Notes scribbled in a hurry at work are hard to make sense of later, so I built an app where you just write and AI organizes them by date."
-      },
-      "features": {
-        "ko": "대충 적은 메모를 AI가 제목·요약·할 일 체크리스트·태그로 정리 (원문도 보관)\n손글씨·화이트보드 사진을 올리면 글자를 읽어 함께 정리\n날짜 지정 없이 자동으로 날짜별 타임라인과 달력에 기록\n클라우드 AI(Gemini)와 로컬 AI(Ollama)를 설정으로 전환해 사내 정보 보호",
-        "ja": "雑に書いたメモを AI がタイトル・要約・ToDo チェックリスト・タグに整理(原文も保存)\n手書きやホワイトボードの写真をアップすると文字を読み取って一緒に整理\n日付を指定しなくても自動で日付別タイムラインとカレンダーに記録\nクラウド AI(Gemini)とローカル AI(Ollama)を設定で切り替え、社内情報を保護",
-        "en": "AI turns rough notes into a title, summary, to-do checklist and tags, keeping the original\nUpload photos of handwriting or whiteboards and the text is read and organized too\nNotes land on a daily timeline and calendar automatically, no date picking\nSwitch between cloud AI (Gemini) and local AI (Ollama) to keep work data private"
-      },
-      "tags": "React, TypeScript, Spring Boot, PostgreSQL, Gemini API, Ollama, Docker"
     },
     {
       "name": "EditFile",

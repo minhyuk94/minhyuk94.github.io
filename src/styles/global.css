@@ -150,11 +150,12 @@ h1, h2, h3, .tagline, .intro p:first-child { text-wrap: balance; }
 .job-period { font-weight: 750; font-variant-numeric: tabular-nums; }
 .job-duration { color: var(--muted); font-size: 0.88rem; }
 .job-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem 1.8rem; }
-.job-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.2rem; }
+.job-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.2rem; }
 .job-head h3 { font-size: 1.55rem; font-weight: 850; }
 .job-head a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 0.25s; }
 .job-head a:hover { background-size: 100% 2px; }
 .job-place { color: var(--muted); font-size: 0.9rem; }
+.job-employment { flex-basis: 100%; margin: 0.15rem 0 0; color: var(--muted); font-size: 0.85rem; }
 .project + .project { margin-top: 1.6rem; padding-top: 1.6rem; border-top: 1px dashed var(--line); }
 .project h4 { font-size: 1.1rem; font-weight: 750; margin-top: 0.8rem; color: #2c3654; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }

@@ -79,9 +79,9 @@
   },
   "about": {
     "intro": {
-      "ko": "결제·에너지처럼 멈추면 안 되는 서비스를 만들고 지켜 온 소프트웨어 엔지니어입니다.\n2020년부터 일본에서 일하고 있습니다. 영업 중심으로 성장하다 자체 서비스 개발을 시작한 벤처기업 SECURE에서는 개발 초기 단계부터 참여해 프론트엔드, 인프라, IoT 하드웨어까지 서비스 전체를 맡으며 초기 개발부터 릴리스, 서버 구축까지 경험했습니다.\n라쿠텐에서는 전기·가스 서비스의 배치 시스템, 모니터링, 오퍼레이션을 담당하며 대규모 서비스를 안정적으로 운용하는 방법과 함께, 대기업의 체계적인 업무 플로우, 보고 체계, 운영 체계 속에서 일하는 방식을 익혔습니다.\n현재는 신메트리아에서 결제대행 서비스의 결제 시스템 개발과 유지보수를 맡고 있습니다.",
-      "ja": "決済やエネルギーのように「止まってはいけない」サービスをつくり、守ってきたソフトウェアエンジニアです。\n2020年から日本で働いています。営業中心に成長し、自社サービスの開発を始めたベンチャー企業 SECURE では、開発の立ち上げ段階から参加し、フロントエンド、インフラ、IoT ハードウェアまでサービス全体を担当して、初期開発からリリース、サーバー構築までを経験しました。\n楽天では電気・ガスサービスのバッチシステム、モニタリング、オペレーションを担当し、大規模サービスを安定して運用する方法とともに、大企業ならではの体系的な業務フロー・報告体制・運用体制の中での仕事の進め方を身につけました。\n現在はシンメトリアにて、決済代行サービスの決済システムの開発・保守を担当しています。",
-      "en": "A software engineer who builds and protects services that must not stop, from payments to energy.\nI have worked in Japan since 2020. At SECURE, a sales-driven venture company that had just started building its own service, I joined at the start of development and owned the whole service, from frontend to infrastructure and IoT hardware, through initial development, release and server setup.\nAt Rakuten I ran batch systems, monitoring and operations for an electricity and gas service. Beyond operating a large-scale service reliably, I learned how work gets done in a large company: structured workflows, reporting lines and operational processes.\nToday, at Symmetria, I develop and maintain the payment platform of a payment service provider."
+      "ko": "결제·에너지처럼 멈추면 안 되는 서비스를 만들고 지켜 온 소프트웨어 엔지니어입니다.\n2020년부터 일본에서 일하고 있습니다. 영업 중심으로 성장하다 자체 서비스 개발을 시작한 벤처기업 SECURE에서는 개발 초기 단계부터 참여해 프론트엔드, 인프라, IoT 하드웨어까지 서비스 전체를 맡으며 초기 개발부터 릴리스, 서버 구축까지 경험했습니다.\n라쿠텐에서는 전기·가스 서비스의 배치 시스템, 모니터링, 오퍼레이션을 담당하며 대규모 서비스를 안정적으로 운용하는 방법과 함께, 대기업의 체계적인 업무 플로우, 보고 체계, 운영 체계 속에서 일하는 방식을 익혔습니다.\n현재는 신메트리아에서 파견으로 GMO 페이먼트 게이트웨이의 결제 시스템 개발과 유지보수를 맡아, 운영 중 장애의 원인을 찾아 해결해 왔습니다.\n앞으로는 자사 서비스에서 설계부터 서비스의 성장까지 책임지는 엔지니어가 되고 싶습니다.",
+      "ja": "決済やエネルギーのように「止まってはいけない」サービスをつくり、守ってきたソフトウェアエンジニアです。\n2020年から日本で働いています。営業中心に成長し、自社サービスの開発を始めたベンチャー企業 SECURE では、開発の立ち上げ段階から参加し、フロントエンド、インフラ、IoT ハードウェアまでサービス全体を担当して、初期開発からリリース、サーバー構築までを経験しました。\n楽天では電気・ガスサービスのバッチシステム、モニタリング、オペレーションを担当し、大規模サービスを安定して運用する方法とともに、大企業ならではの体系的な業務フロー・報告体制・運用体制の中での仕事の進め方を身につけました。\n現在はシンメトリアから派遣され、GMOペイメントゲートウェイの決済システムの開発・保守を担当し、本番障害の原因究明と解決に取り組んできました。\n今後は自社サービスにおいて、設計からサービスの成長までを担うエンジニアを目指しています。",
+      "en": "A software engineer who builds and protects services that must not stop, from payments to energy.\nI have worked in Japan since 2020. At SECURE, a sales-driven venture company that had just started building its own service, I joined at the start of development and owned the whole service, from frontend to infrastructure and IoT hardware, through initial development, release and server setup.\nAt Rakuten I ran batch systems, monitoring and operations for an electricity and gas service. Beyond operating a large-scale service reliably, I learned how work gets done in a large company: structured workflows, reporting lines and operational processes.\nToday I am dispatched by Symmetria to GMO Payment Gateway, where I develop and maintain the payment platform and have tracked down and fixed production failures.\nNext, I want to own a product in-house, from design through to its growth."
     },
     "values": [
       {
@@ -134,6 +134,11 @@
         "ko": "일본",
         "ja": "日本",
         "en": "Japan"
+      },
+      "employment": {
+        "ko": "파견 · 파견처: GMO 페이먼트 게이트웨이",
+        "ja": "派遣 / 派遣先:GMOペイメントゲートウェイ株式会社",
+        "en": "Dispatched · client: GMO Payment Gateway"
       },
       "start": "2024-10",
       "end": "",
@@ -205,6 +210,11 @@
         "ko": "일본",
         "ja": "日本",
         "en": "Japan"
+      },
+      "employment": {
+        "ko": "정규직 (직접 고용)",
+        "ja": "正社員(直接雇用)",
+        "en": "Full-time employee (direct hire)"
       },
       "start": "2023-01",
       "end": "2024-05",

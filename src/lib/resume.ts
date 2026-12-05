@@ -36,6 +36,8 @@ export interface Resume {
     company: string | L10n;
     url: string;
     place: L10n;
+    /** 고용 형태 (예: 정규직, 파견 · 파견처) — 없으면 표시 안 함 */
+    employment?: L10n;
     /** "2023-01" */
     start: string;
     /** "2024-05". 비우면 재직 중 */

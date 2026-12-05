@@ -53,6 +53,7 @@ arr(data.experience, 'experience', (e, path) => {
   else l10n(e.company, `${path}.company`);
   str(e.url, `${path}.url`);
   l10n(e.place, `${path}.place`);
+  if (e.employment !== undefined) l10n(e.employment, `${path}.employment`);
   ym(e.start, `${path}.start`, false);
   ym(e.end, `${path}.end`, true);
   arr(e.projects, `${path}.projects`, (pr, pp) => {

@@ -168,6 +168,7 @@ const birth = p.birthDate ? p.birthDate.replaceAll('-', '.') : '';
                     )}
                   </h3>
                   <span class="job-place">{tr(e.place, lang)}</span>
+                  {e.employment && tr(e.employment, lang) && <p class="job-employment">{tr(e.employment, lang)}</p>}
                 </header>
                 {e.projects.map((pr) => (
                   <div class="project">

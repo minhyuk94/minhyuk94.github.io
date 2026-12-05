@@ -165,6 +165,18 @@
             },
             {
               "title": {
+                "ko": "요건 정리·설계와 안건 관리",
+                "ja": "要件整理・設計と案件管理",
+                "en": "Requirements, design and project tracking"
+              },
+              "items": {
+                "ko": "결제 대행 서비스의 안건에서 요건 정리와 설계를 맡고, 정기 회의로 안건 진행을 관리",
+                "ja": "決済代行サービスの案件で要件整理と設計を担当し、定例会議で案件の進捗を管理",
+                "en": "Organized requirements and designs for payment-gateway projects and tracked progress through regular meetings"
+              }
+            },
+            {
+              "title": {
                 "ko": "결제 수단 개발 (Java·PHP 두 스택)",
                 "ja": "決済手段の開発(Java・PHP の 2 スタック)",
                 "en": "Payment-method development across two stacks"
@@ -227,6 +239,18 @@
           },
           "tags": "Laravel, Salesforce, Jenkins, Grafana, Selenium",
           "groups": [
+            {
+              "title": {
+                "ko": "요건 정리·설계와 협력사 관리",
+                "ja": "要件整理・設計と協力会社の管理",
+                "en": "Requirements, design and vendor management"
+              },
+              "items": {
+                "ko": "약 8명 팀에서 안건이 들어오면 요건을 정리하고 설계를 맡음\n설계 내용을 협력사(약 20명)에 전달하고, 주 1~2회 정기 회의로 안건 진행을 관리",
+                "ja": "約 8 名のチームで、案件が入ると要件を整理し設計を担当\n設計内容を協力会社(約 20 名)に伝え、週 1〜2 回の定例会議で案件の進捗を管理",
+                "en": "On a team of about 8, turned incoming requests into organized requirements and designs\nHanded the designs to a vendor team of about 20 and ran weekly or twice-weekly meetings to manage progress"
+              }
+            },
             {
               "title": {
                 "ko": "장애를 바로 알 수 있는 모니터링 구축",
